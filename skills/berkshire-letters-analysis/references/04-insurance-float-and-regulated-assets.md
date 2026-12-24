@@ -17,7 +17,7 @@ Calculate the **annualized cost of float** using `scripts/berkshire_calc.py floa
 
 ## Three Principles of Underwriting Discipline (Buffett, 2001)
 In the [2001 shareholder letter](https://www.berkshirehathaway.com/letters/2001pdf.pdf), Buffett outlined three core rules:
-1. Accept only risks you can realistically evaluate (avoiding "blind" risks).
+1. Accept only risks you can realistically evaluate (avoiding blind risks).
 2. Limit the business accepted in a manner that guarantees no single event or series of events threatens solvency.
 3. Avoid **moral risk**—do not write business for policyholders whose character or integrity raises doubts.
 

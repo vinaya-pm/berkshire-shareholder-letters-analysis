@@ -18,8 +18,8 @@ Unlike dispersed U.S. ownership, most Indian listed businesses feature controlli
   - Persistent **low dividend payouts alongside idle cash** trapped without a clear retained-dollar return record (Buffett, 1984).
 
 ## SEBI Buyback Mechanics and Tax Considerations
-- Under Indian law, buybacks have historically used either the **tender offer** route (often allowing small shareholders higher statutory acceptance ratios) or open-market purchases.
-- Recent Indian tax-law changes treat buyback proceeds differently from earlier capital-gains regimes; always verify the prevailing statutory tax treatment in the applicable fiscal year before comparing buybacks vs. dividends for continuing and tendering shareholders.
+- Under Indian law, buybacks have historically used either the **tender offer** route (often allowing small shareholders higher statutory acceptance ratios) or open-market stock-exchange purchases.
+- **2026 Indian buyback rules:** Effective April 1, 2026, buyback proceeds for all shareholders are taxed as capital gains, with an additional promoter tax bringing effective rates to 22% for domestic corporate promoters and 30% for non-corporate promoters ([PIB Union Budget 2026-27](https://pib.gov.in/PressReleasePage.aspx?PRID=2221458); [Finance Act 2026](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1)). Under SEBI's Buy-Back Regulations as amended on July 6, 2026, the open-market stock-exchange route—discontinued from April 1, 2025 through July 31, 2026—was reintroduced effective August 1, 2026 with a 66 working days window ([SEBI Buy-Back Regulations amendment PDF](https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784895062551.pdf)). Always verify the prevailing statutory rules for the applicable fiscal year when comparing buybacks vs. dividends.
 - Regardless of tax mechanics, the core Berkshire rule still governs: a buyback creates per-share intrinsic value **only** when executed below conservatively estimated intrinsic value (Buffett, 1999, 2018; Abel, 2025).
 
 ## Global Float Analogies

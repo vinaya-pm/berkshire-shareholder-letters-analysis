@@ -2,6 +2,23 @@
 
 All notable changes to this repository are documented in this file.
 
+## [1.2.1] - 2026-12-24
+
+### Fixed
+- **Float-drift guard (`intrinsic-value-range`):** Rounded `discount_rate ± 0.01` to 10 decimal places and required `(dr_low - terminal_growth) > 1e-9` before generating sensitivity `scenarios`, preventing IEEE 754 drift (e.g., `0.10 - 0.01 == 0.09000000000000001 > 0.09`) from dividing by `~1e-17` and emitting astronomical terminal values.
+- **Negative cash-flow scenario labels (`intrinsic-value-range`):** When negative cash flows invert discount-rate sensitivity (`dr + 0.01` produces a higher/less-negative value than `dr - 0.01`), replaced `"conservative"` / `"optimistic"` with rate-based keys (`dr_plus_1pct`, `base`, `dr_minus_1pct`) and appended an explanatory warning.
+- **Percentage-style `--incremental-roiic` warning (`intrinsic-value-range`):** Emitted a warning when `incremental_roiic > 1.0` reminding users to pass a decimal (e.g., `0.15` for 15%, not `15`) without blocking legitimate high-ROIIC asset-light businesses; clarified CLI `--help` text.
+- **Zero-growth DCF warning suppression (`intrinsic-value-range`):** When neither `--incremental-roiic` nor `--reinvestment-rate` is supplied and both `growth_rate` and `terminal_growth` are `0`, emitted `growth_funding_mode: "zero_growth_no_reinvestment_required"` with no unfunded-growth warning.
+- **Documentation sync:**
+  - `letters-index/notes/1999-2009-bubble-gfc-and-capital-allocation.md`: synced Buffett (2001) three principles of underwriting discipline (including moral risk).
+  - `skills/berkshire-letters-analysis/references/04-insurance-float-and-regulated-assets.md`: removed non-verbatim quotes around `blind`.
+  - `skills/berkshire-letters-analysis/references/01-owner-earnings-and-intrinsic-value.md`: mirrored the stock-based compensation (SBC) exclusion note in owner earnings step (b).
+  - `adapters/system-prompt.md`, `adapters/cursor-rules.mdc`, and `adapters/claude-project-instructions.md`: added the growth-funding rule (`--incremental-roiic` / `--reinvestment-rate`) so maintenance-only owner earnings are not grown for free.
+  - `skills/berkshire-letters-analysis/references/07-india-and-global-adaptations.md`: updated Indian buyback rules with inline primary-source URLs (capital-gains taxation effective April 1, 2026 and additional promoter tax bringing effective rates to 22% domestic corporate / 30% non-corporate; SEBI open-market stock-exchange route discontinued April 1, 2025 – July 31, 2026 and reintroduced August 1, 2026 with a 66 working days window).
+
+### Changed
+- Expanded `berkshire_calc.py` unit tests from 15 to 19 covering all v1.2.1 edge cases.
+
 ## [1.2.0] - 2026-12-24
 
 ### Fixed

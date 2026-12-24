@@ -276,11 +276,14 @@ def intrinsic_value_range(
           explicit reinvestment_rate = max(0, growth_rate / incremental_roiic)
           terminal reinvestment_rate = max(0, terminal_growth / incremental_roiic)
         (If growth_rate / incremental_roiic >= 1, distributable cash flow becomes negative or
-        zero and a warning is emitted.)
+        zero and a warning is emitted. If incremental_roiic > 1.0, a warning reminds users to
+        verify a decimal was supplied rather than a percentage.)
       - Else if reinvestment_rate is provided ([0, 1)):
           both explicit and terminal distributable cash flows multiply owner earnings by
           (1 - reinvestment_rate).
-      - Else (neither provided):
+      - Else if both growth_rate and terminal_growth are 0:
+          emits growth_funding_mode="zero_growth_no_reinvestment_required" with no warning.
+      - Else (neither provided and growth is non-zero):
           assumes owner_earnings_base is already net of growth investment (FCFE/FCFF),
           emits growth_funding_mode="unfunded_assumption_check_owner_earnings" and a warning.
     """
@@ -329,6 +332,11 @@ def intrinsic_value_range(
     warnings: list[str] = []
     if incremental_roiic is not None:
         growth_funding_mode = "incremental_roiic"
+        if incremental_roiic > 1.0:
+            warnings.append(
+                f"incremental_roiic ({incremental_roiic:.2f}) exceeds 1.0 (100%); verify you passed "
+                "a decimal (e.g., 0.15 for 15%, not 15) rather than a percentage."
+            )
         explicit_rr = max(0.0, growth_rate / incremental_roiic)
         terminal_rr = max(0.0, terminal_growth / incremental_roiic)
         if explicit_rr >= 1.0:
@@ -345,6 +353,10 @@ def intrinsic_value_range(
         growth_funding_mode = "reinvestment_rate"
         explicit_rr = reinvestment_rate
         terminal_rr = reinvestment_rate
+    elif growth_rate == 0.0 and terminal_growth == 0.0:
+        growth_funding_mode = "zero_growth_no_reinvestment_required"
+        explicit_rr = 0.0
+        terminal_rr = 0.0
     else:
         growth_funding_mode = "unfunded_assumption_check_owner_earnings"
         explicit_rr = 0.0
@@ -406,14 +418,28 @@ def intrinsic_value_range(
     else:
         result["enterprise_intrinsic_value"] = round(pv_total, 4)
 
-    if discount_rate > 0.02 and (discount_rate - 0.01) > terminal_growth and (discount_rate + 0.01) <= 1.0:
+    dr_high = round(discount_rate + 0.01, 10)
+    dr_low = round(discount_rate - 0.01, 10)
+    if discount_rate > 0.02 and (dr_low - terminal_growth) > 1e-9 and dr_high <= 1.0:
+        high_res = _compute_dcf(dr_high)
+        base_res = (pv_explicit, pv_terminal, pv_total, equity_value, iv_per_share)
+        low_res = _compute_dcf(dr_low)
+        inverted = high_res[4] > low_res[4]
+        labels = (
+            (
+                ("dr_plus_1pct", dr_high, high_res),
+                ("base", discount_rate, base_res),
+                ("dr_minus_1pct", dr_low, low_res),
+            )
+            if inverted
+            else (
+                ("conservative", dr_high, high_res),
+                ("base", discount_rate, base_res),
+                ("optimistic", dr_low, low_res),
+            )
+        )
         scenarios: Dict[str, Any] = {}
-        for label, dr in (
-            ("conservative", discount_rate + 0.01),
-            ("base", discount_rate),
-            ("optimistic", discount_rate - 0.01),
-        ):
-            _, _, _, s_eq, s_iv = _compute_dcf(dr)
+        for label, dr, (_, _, _, s_eq, s_iv) in labels:
             s_mos = None
             if s_eq >= 0 and market_price is not None and s_iv > 0:
                 s_mos = round((1.0 - market_price / s_iv) * 100.0, 4)
@@ -424,6 +450,12 @@ def intrinsic_value_range(
                 "margin_of_safety_pct": s_mos,
             }
         result["scenarios"] = scenarios
+        if inverted:
+            warnings.append(
+                "Discount-rate sensitivity is inverted because cash flows are negative "
+                "(a higher discount rate yields a less negative value); scenario keys use "
+                "rate-based labels (dr_plus_1pct, base, dr_minus_1pct)."
+            )
 
     if cashflow_basis == "equity" and excess_cash > 0:
         result["note"] = (
@@ -648,6 +680,91 @@ class TestBerkshireCalc(unittest.TestCase):
         )
         self.assertIn("warning", vd)
         self.assertLess(vd["pv_explicit_cash_flows"], 0)
+
+    def test_intrinsic_value_range_scenario_float_drift_guard(self):
+        # In IEEE 754 float, 0.10 - 0.01 == 0.09000000000000001 > 0.09.
+        # Scenarios must be omitted cleanly instead of dividing by ~1e-17.
+        r = intrinsic_value_range(
+            owner_earnings_base=100,
+            growth_rate=0.06,
+            discount_rate=0.10,
+            terminal_growth=0.09,
+            years=10,
+            shares=10,
+            reinvestment_rate=0.2,
+        )
+        self.assertNotIn("scenarios", r)
+
+    def test_intrinsic_value_range_negative_cf_no_inverted_labels(self):
+        r = intrinsic_value_range(
+            owner_earnings_base=-100,
+            growth_rate=0.03,
+            discount_rate=0.10,
+            terminal_growth=0.02,
+            years=5,
+            shares=10,
+            reinvestment_rate=0.0,
+        )
+        self.assertIn("scenarios", r)
+        self.assertEqual(set(r["scenarios"].keys()), {"dr_plus_1pct", "base", "dr_minus_1pct"})
+        self.assertGreater(
+            r["scenarios"]["dr_plus_1pct"]["intrinsic_value_per_share"],
+            r["scenarios"]["dr_minus_1pct"]["intrinsic_value_per_share"],
+        )
+        self.assertIn("warning", r)
+        self.assertIn("inverted", r["warning"])
+
+    def test_intrinsic_value_range_high_incremental_roiic_warning(self):
+        # Percentage-style input (15 instead of 0.15) warns without blocking legitimate high ROIIC.
+        pct_style = intrinsic_value_range(
+            owner_earnings_base=100,
+            growth_rate=0.06,
+            discount_rate=0.10,
+            terminal_growth=0.03,
+            incremental_roiic=15.0,
+        )
+        self.assertIn("warning", pct_style)
+        self.assertIn("exceeds 1.0", pct_style["warning"])
+        asset_light = intrinsic_value_range(
+            owner_earnings_base=100,
+            growth_rate=0.06,
+            discount_rate=0.10,
+            terminal_growth=0.03,
+            incremental_roiic=1.5,
+        )
+        self.assertIn("warning", asset_light)
+        self.assertIn("exceeds 1.0", asset_light["warning"])
+        boundary = intrinsic_value_range(
+            owner_earnings_base=100,
+            growth_rate=0.06,
+            discount_rate=0.10,
+            terminal_growth=0.03,
+            incremental_roiic=1.0,
+        )
+        self.assertNotIn("warning", boundary)
+
+    def test_intrinsic_value_range_zero_growth_suppresses_unfunded_warning(self):
+        z = intrinsic_value_range(
+            owner_earnings_base=100,
+            growth_rate=0.0,
+            discount_rate=0.10,
+            terminal_growth=0.0,
+            years=5,
+            shares=10,
+        )
+        self.assertEqual(z["growth_funding_mode"], "zero_growth_no_reinvestment_required")
+        self.assertNotIn("warning", z)
+        # Non-zero terminal growth still triggers unfunded growth warning
+        tz = intrinsic_value_range(
+            owner_earnings_base=100,
+            growth_rate=0.0,
+            discount_rate=0.10,
+            terminal_growth=0.02,
+            years=5,
+            shares=10,
+        )
+        self.assertEqual(tz["growth_funding_mode"], "unfunded_assumption_check_owner_earnings")
+        self.assertIn("warning", tz)
 
     def test_intrinsic_value_range_equity_rejects_nonzero_debt(self):
         with self.assertRaisesRegex(ValueError, "double-count"):
@@ -906,7 +1023,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--incremental-roiic",
         type=float,
         default=None,
-        help="Optional incremental ROIIC (> 0); takes precedence over --reinvestment-rate",
+        help="Optional incremental ROIIC as a decimal (> 0, e.g., 0.15 for 15%%); takes precedence over --reinvestment-rate",
     )
     return p
 

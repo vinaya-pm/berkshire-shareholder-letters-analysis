@@ -6,7 +6,7 @@ Primary sources: [Buffett, 1983](https://www.berkshirehathaway.com/letters/1983.
 In the 1986 Appendix, Buffett argued that accounting cash flow often overstates true distributable cash for capital-intensive firms. Owner earnings equal:
 
 - **(a)** Reported earnings
-- **+ (b)** Depreciation, depletion, amortization, and certain other non-cash charges
+- **+ (b)** Depreciation, depletion, amortization, and certain other non-cash charges (excluding stock-based compensation, which Buffett treats as a real economic expense)
 - **- (c)** Average annual capitalized expenditures required to fully maintain long-term competitive position and unit volume (maintenance capex)
 - **- (d)** Any additional working capital required to maintain competitive position and unit volume
 

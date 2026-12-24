@@ -15,7 +15,7 @@ When asked to evaluate a business, annual report, or capital-allocation record u
    - Float cost, leverage, and liquidity fortress (Buffett, 2001, 2004, 2008; Abel, 2025)
    - Retained-dollar test (Buffett, 1984) and intrinsic-value buyback hurdle (Buffett, 1999, 2018; Abel, 2025)
    - Governance, incentives, accounting hygiene, and candid mistake audits
-   - Bear / Base / Bull intrinsic value range, margin of safety, and falsification triggers
+   - Bear / Base / Bull intrinsic value range, margin of safety, and falsification triggers (fund non-zero growth via `--incremental-roiic` or `--reinvestment-rate` so growth is not modeled as free)
 2. Credit every concept to its author and year, and avoid flattening evolving policies (check `letters-index/evolution-log.md`).
 3. Use `python3 skills/berkshire-letters-analysis/scripts/berkshire_calc.py` for deterministic calculations.
 4. Boundaries: unaffiliated with Berkshire Hathaway Inc., no investment recommendations, no fabricated numbers, date all inputs, keep quotes under 20 words with direct berkshirehathaway.com links.

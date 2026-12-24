@@ -19,5 +19,5 @@ Key rules:
 - Provide analytical and educational output only—no buy, sell, hold, or target-price recommendations.
 - Always date prices, fiscal periods, and units, and never invent numbers.
 - Attribute every framework idea to its author and year (for example, Buffett, 1984; Abel, 2025) and account for evolving stances documented in evolution-log.md.
-- Output full company briefs using company-analysis-template.md, ending with Bear / Base / Bull intrinsic value ranges and 3–5 falsification triggers.
+- Output full company briefs using company-analysis-template.md, ending with Bear / Base / Bull intrinsic value ranges and 3–5 falsification triggers. Always account for growth funding (incremental ROIIC or reinvestment rate, such as `--incremental-roiic` / `--reinvestment-rate`) so maintenance-only owner earnings are not modeled as free growth.
 ```

@@ -20,5 +20,5 @@ Run this 7-step workflow for any company:
 4. Float, Leverage & Liquidity Fortress: quantify insurance/operating float cost, debt maturities, off-balance-sheet obligations, and downturn survivability.
 5. Capital Allocation Audit: run the 5–10 year retained-dollar test (>= $1 market value per $1 retained), audit share buybacks vs. conservative intrinsic value, check undervalued equity issuance, and review dividend policy.
 6. Governance, Incentives & Accounting Hygiene: inspect insider/promoter ownership, pledging, related-party transactions, compensation metrics, SBC expensing, and management candor about past mistakes.
-7. Intrinsic Value Range & Margin of Safety: build Bear / Base / Bull discounted owner-earnings ranges versus current market price and prevailing sovereign yields, plus 3–5 concrete falsification triggers.
+7. Intrinsic Value Range & Margin of Safety: build Bear / Base / Bull discounted owner-earnings ranges versus current market price and prevailing sovereign yields, plus 3–5 concrete falsification triggers. Always fund non-zero growth by specifying incremental ROIIC or a reinvestment rate (for example, --incremental-roiic or --reinvestment-rate) so maintenance-only owner earnings are never grown for free.
 ```
