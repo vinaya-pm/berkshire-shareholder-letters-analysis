@@ -59,7 +59,7 @@ berkshire-shareholder-letters-analysis/
 ## Quick Start Across AI Tools
 
 ### Perplexity Computer / Open Agent Skills (`SKILL.md`)
-Copy `skills/berkshire-letters-analysis/` into your skills folder, or import `SKILL.md` plus `references/`, `templates/`, and `scripts/` directly into your workspace skill library.
+Copy `skills/berkshire-letters-analysis/` into your skills folder, or import `SKILL.md` plus `references/`, `templates/`, and `scripts/` directly into your workspace skill library. Note that relative links to `../../letters-index/` are optional for standalone copies; clone the full repository if you want `catalog.md`, `catalog.json`, `evolution-log.md`, and the era briefs available locally.
 
 ### Claude Code / OpenAI Codex
 ```bash
@@ -67,12 +67,14 @@ git clone https://github.com/vinaya-pm/berkshire-shareholder-letters-analysis.gi
 cp -r berkshire-shareholder-letters-analysis/skills/berkshire-letters-analysis ~/.claude/skills/
 # For Codex or repo-local usage, copy into .codex/skills/ or .agents/skills/
 ```
+(Standalone copy-only installs do not include `../../letters-index/`; keep the cloned repo if you want the local index and evolution log.)
 
 ### Cursor
 ```bash
 mkdir -p .cursor/rules
 cp berkshire-shareholder-letters-analysis/adapters/cursor-rules.mdc .cursor/rules/berkshire-letters-analysis.mdc
 ```
+Note: `adapters/cursor-rules.mdc` references `skills/berkshire-letters-analysis/scripts/berkshire_calc.py`; adjust that path if you drop the rule into a different repository without copying `skills/` and `letters-index/`.
 
 ### Claude Projects
 Follow [`adapters/claude-project-instructions.md`](adapters/claude-project-instructions.md): upload `SKILL.md`, all 7 files in `references/`, `letters-index/evolution-log.md`, and both templates into Project Knowledge, then paste the instructions block.
@@ -82,13 +84,13 @@ Paste the prompt block inside [`adapters/system-prompt.md`](adapters/system-prom
 
 ## Analytical Calculator (`berkshire_calc.py`)
 
-Zero external dependencies (Python standard library only). Verify locally with:
+Zero external dependencies (**Python 3.10+**, standard library only). Verify locally with:
 
 ```bash
 python3 skills/berkshire-letters-analysis/scripts/berkshire_calc.py --self-test
 ```
 
-Subcommands: `owner-earnings`, `retained-dollar-test`, `float-cost`, `look-through-earnings`, `buyback-hurdle`, and `intrinsic-value-range` (defaults to `--cashflow-basis equity` for post-interest owner earnings so debt is never double-counted; use `--cashflow-basis enterprise` for pre-interest unlevered cash flows). See [`examples/acme-widget-co/README.md`](examples/acme-widget-co/README.md) for a fictional worked walkthrough with sample JSON outputs.
+Subcommands: `owner-earnings`, `retained-dollar-test`, `float-cost`, `look-through-earnings`, `buyback-hurdle`, and `intrinsic-value-range` (defaults to `--cashflow-basis equity` for post-interest owner earnings so debt is never double-counted; use `--cashflow-basis enterprise` for pre-interest unlevered cash flows, and pass `--incremental-roiic` or `--reinvestment-rate` whenever growth requires incremental capital). See [`examples/acme-widget-co/README.md`](examples/acme-widget-co/README.md) for a fictional worked walkthrough with sample JSON outputs showing the unfunded vs. funded growth effect.
 
 Example (computing owner earnings from reported earnings, depreciation, non-cash charges, maintenance capex, and incremental working capital):
 

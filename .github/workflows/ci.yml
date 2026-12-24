@@ -12,19 +12,22 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Run calculator unit tests
         run: python3 skills/berkshire-letters-analysis/scripts/berkshire_calc.py --self-test
 
-      - name: Validate catalog, links, and copyright hygiene
+      - name: Validate catalog, links, examples, and copyright hygiene
         run: |
           python3 - <<'PY'
           import json
@@ -34,16 +37,21 @@ jobs:
 
           root = pathlib.Path(".")
 
-          # 1. Zero PDF files in repository
-          pdfs = sorted(str(p) for p in root.rglob("*.pdf") if ".git" not in p.parts)
+          def reject_constant(val: str):
+              raise ValueError(f"Invalid JSON constant: {val}")
+
+          # 1. Zero PDF files in repository (case-insensitive, excluding .git)
+          pdfs = sorted(
+              str(p)
+              for p in root.rglob("*")
+              if ".git" not in p.parts and p.is_file() and p.suffix.lower() == ".pdf"
+          )
           if pdfs:
               print(f"ERROR: Found PDF files in repo: {pdfs}", file=sys.stderr)
               sys.exit(1)
 
           # 2. Strict JSON validation on catalog.json (reject NaN/Infinity)
           catalog_path = root / "letters-index" / "catalog.json"
-          def reject_constant(val: str):
-              raise ValueError(f"Invalid JSON constant: {val}")
           catalog = json.loads(catalog_path.read_text(encoding="utf-8"), parse_constant=reject_constant)
           json.dumps(catalog, allow_nan=False)
 
@@ -54,9 +62,15 @@ jobs:
               sys.exit(1)
 
           readme_text = (root / "README.md").read_text(encoding="utf-8")
-          expected_marker = f"**Documents indexed:** {count} primary documents"
-          if expected_marker not in readme_text:
-              print(f"ERROR: README.md missing expected count marker: {expected_marker!r}", file=sys.stderr)
+          expected_readme_marker = f"**Documents indexed:** {count} primary documents"
+          if expected_readme_marker not in readme_text:
+              print(f"ERROR: README.md missing expected count marker: {expected_readme_marker!r}", file=sys.stderr)
+              sys.exit(1)
+
+          catalog_md_text = (root / "letters-index" / "catalog.md").read_text(encoding="utf-8")
+          expected_catalog_marker = f"**Total documents indexed:** {count}"
+          if expected_catalog_marker not in catalog_md_text:
+              print(f"ERROR: catalog.md missing expected count marker: {expected_catalog_marker!r}", file=sys.stderr)
               sys.exit(1)
 
           # 3. Zero duplicate URLs in catalog.json
@@ -69,7 +83,17 @@ jobs:
                   print(f"ERROR: Duplicate URLs found in catalog.json field {field}", file=sys.stderr)
                   sys.exit(1)
 
-          # 4. Zero broken relative Markdown links
+          # 4. Validate JSON fenced blocks in examples/acme-widget-co/README.md (allow_nan=False)
+          acme_text = (root / "examples" / "acme-widget-co" / "README.md").read_text(encoding="utf-8")
+          json_blocks = re.findall(r"```json\s*\n(.*?)```", acme_text, flags=re.S)
+          if not json_blocks:
+              print("ERROR: No JSON blocks found in examples/acme-widget-co/README.md", file=sys.stderr)
+              sys.exit(1)
+          for idx, block in enumerate(json_blocks, start=1):
+              parsed = json.loads(block, parse_constant=reject_constant)
+              json.dumps(parsed, allow_nan=False)
+
+          # 5. Zero broken relative Markdown links
           link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
           broken = []
           for md_file in sorted(root.rglob("*.md")):
@@ -92,5 +116,8 @@ jobs:
               print(f"ERROR: Broken relative Markdown links: {broken}", file=sys.stderr)
               sys.exit(1)
 
-          print(f"OK: {count} documents verified, 0 duplicate URLs, 0 broken relative links, 0 PDFs.")
+          print(
+              f"OK: {count} documents verified, {len(json_blocks)} example JSON blocks valid, "
+              "0 duplicate URLs, 0 broken relative links, 0 PDFs."
+          )
           PY

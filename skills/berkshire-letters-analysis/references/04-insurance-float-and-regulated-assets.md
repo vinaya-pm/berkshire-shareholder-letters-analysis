@@ -15,11 +15,13 @@ Calculate the **annualized cost of float** using `scripts/berkshire_calc.py floa
 - **Positive cost below Treasury yields:** Cheap, sticky financing—provided reserves are conservative and catastrophe tail risk is capped.
 - **Persistent underwriting loss above Treasury yields:** Expensive, destructive leverage disguised as revenue growth.
 
-## Four Rules of Underwriting Discipline (Buffett, 2001)
-1. Accept only risks you can realistically evaluate.
-2. Cap total exposure so even worst-case simultaneous catastrophes cannot threaten solvency.
-3. Refuse to write business at inadequate prices, even if market share falls temporarily.
-4. Keep fixed overhead flexible so employees are not pressured to chase bad volume to cover payroll.
+## Three Principles of Underwriting Discipline (Buffett, 2001)
+In the [2001 shareholder letter](https://www.berkshirehathaway.com/letters/2001pdf.pdf), Buffett outlined three core rules:
+1. Accept only risks you can realistically evaluate (avoiding "blind" risks).
+2. Limit the business accepted in a manner that guarantees no single event or series of events threatens solvency.
+3. Avoid **moral risk**—do not write business for policyholders whose character or integrity raises doubts.
+
+**Broader Berkshire underwriting culture:** Alongside those three 2001 principles, Berkshire emphasizes refusing to write business at inadequate prices even when market share falls temporarily and keeping fixed overhead flexible (as highlighted in the [2004 letter's](https://www.berkshirehathaway.com/letters/2004ltr.pdf) National Indemnity discussion) so employees are never pressured to chase bad volume to cover payroll.
 
 ## Non-Insurance Float Analogies
 Apply the float lens carefully to non-insurance businesses:

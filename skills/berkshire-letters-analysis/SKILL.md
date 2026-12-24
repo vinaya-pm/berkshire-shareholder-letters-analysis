@@ -25,7 +25,7 @@ Run these steps in sequence to anchor on business reality, cash economics, and s
 - Reference: [`references/03-economic-castles-and-moats.md`](references/03-economic-castles-and-moats.md).
 
 ### 2. Owner Earnings and Look-Through Earnings
-- Compute **owner earnings** (Buffett, 1986): reported earnings + depreciation/depletion/amortization + other non-cash charges - average annual maintenance capex - required incremental working capital (`scripts/berkshire_calc.py owner-earnings`).
+- Compute **owner earnings** (Buffett, 1986): reported earnings + depreciation/depletion/amortization + other non-cash charges (excluding stock-based compensation, which is a real economic expense) - average annual maintenance capex - required incremental working capital (`scripts/berkshire_calc.py owner-earnings`).
 - Where the company holds meaningful minority equity stakes, estimate **look-through earnings** (Buffett, 1990–1991) using `scripts/berkshire_calc.py look-through-earnings`.
 - Adjust for non-economic accounting distortions such as mark-to-market equity swings, purchase-accounting amortization, unexpensed stock-based compensation, and pension return assumptions.
 - Reference: [`references/01-owner-earnings-and-intrinsic-value.md`](references/01-owner-earnings-and-intrinsic-value.md) and [`references/05-accounting-hygiene-and-mistakes.md`](references/05-accounting-hygiene-and-mistakes.md).
@@ -41,7 +41,7 @@ Run these steps in sequence to anchor on business reality, cash economics, and s
 - Reference: [`references/04-insurance-float-and-regulated-assets.md`](references/04-insurance-float-and-regulated-assets.md).
 
 ### 5. Capital Allocation Audit (Retained Dollars, Buybacks, Dividends, M&A)
-- Run the **retained-dollar test** (Buffett, 1984) over 5–10 years: did each retained dollar create at least one dollar of market value (`scripts/berkshire_calc.py retained-dollar-test`)? Across 5-year rolling windows, adjust for capital flows (**market-cap delta + cumulative dividends - net equity issuance**, or compare on a per-share basis) and note inflation context so nominal gains are not mistaken for real value creation.
+- Run the **retained-dollar test** (Buffett, 1984) over 5–10 years: did each retained dollar create at least one dollar of market value (`scripts/berkshire_calc.py retained-dollar-test`)? Use **(market-cap delta - net equity issuance) / cumulative retained earnings** (do NOT add dividends back to the numerator, because retained earnings are already net of dividends; if you want a total-return test, compare **market-cap delta + cumulative dividends - net equity issuance** against **cumulative net income** instead). Pass `--net-equity-issuance` (positive for net shares issued, negative for net buybacks) and note inflation context so nominal gains are not mistaken for real value creation.
 - Test **share repurchases** against the intrinsic-value rule (Buffett, 1999; 2018; Abel, 2025) using `scripts/berkshire_calc.py buyback-hurdle`, and check whether shares were ever issued below intrinsic value to fund acquisitions.
 - Check **dividends**, debt reduction, and M&A goodwill write-downs against the hurdle rate of alternative uses.
 - For Indian equities (Ind-AS, promoter ownership, SEBI buyback tender/tax mechanics), apply [`references/07-india-and-global-adaptations.md`](references/07-india-and-global-adaptations.md).
@@ -53,7 +53,7 @@ Run these steps in sequence to anchor on business reality, cash economics, and s
 - Reference: [`references/06-governance-incentives-and-culture.md`](references/06-governance-incentives-and-culture.md) and [`references/05-accounting-hygiene-and-mistakes.md`](references/05-accounting-hygiene-and-mistakes.md).
 
 ### 7. Intrinsic Value Range, Margin of Safety, and Evolution Check
-- Build Bear / Base / Bull **intrinsic value ranges** from discounted owner earnings (never a false single-point target) using `scripts/berkshire_calc.py intrinsic-value-range` with `--cashflow-basis equity` (default for post-interest owner earnings; do not subtract debt, add only surplus `--excess-cash` not already capitalized) or `--cashflow-basis enterprise` (for pre-interest FCFF/unlevered owner earnings, subtracting `--total-debt`).
+- Build Bear / Base / Bull **intrinsic value ranges** from discounted owner earnings (never a false single-point target) using `scripts/berkshire_calc.py intrinsic-value-range` with `--cashflow-basis equity` (default for post-interest owner earnings; do not subtract debt, add only surplus `--excess-cash` not already capitalized) or `--cashflow-basis enterprise` (for pre-interest FCFF/unlevered owner earnings, subtracting `--total-debt`). Pass `--incremental-roiic` or `--reinvestment-rate` whenever growth requires incremental capital so maintenance-only owner earnings are not grown for free.
 - Compute the implied **margin of safety** versus current market capitalization/price and compare against the opportunity cost of risk-free Treasuries or the next-best alternative.
 - Cross-check against [`../../letters-index/evolution-log.md`](../../letters-index/evolution-log.md) so you apply the right historical era of Berkshire's thinking (for example, intrinsic-value buybacks over book-value caps, operating earnings over GAAP mark-to-market noise).
 

@@ -1,6 +1,6 @@
 # 05. Accounting Hygiene and Mistakes
 
-Primary sources: [Buffett, 1989](https://www.berkshirehathaway.com/letters/1989.html), [Buffett, 1992](https://www.berkshirehathaway.com/letters/1992.html), [Buffett, 1998](https://www.berkshirehathaway.com/letters/1998pdf.pdf), [Buffett, 2002](https://www.berkshirehathaway.com/letters/2002pdf.pdf), [Buffett, 2008](https://www.berkshirehathaway.com/letters/2008ltr.pdf), [Buffett, 2014](https://www.berkshirehathaway.com/letters/2014ltr.pdf), [Buffett, 2017](https://www.berkshirehathaway.com/letters/2017ltr.pdf), [Buffett, 2024](https://www.berkshirehathaway.com/letters/2024ltr.pdf), [Abel, 2025](https://www.berkshirehathaway.com/letters/2025ltr.pdf).
+Primary sources: [Buffett, 1989](https://www.berkshirehathaway.com/letters/1989.html), [Buffett, 1992](https://www.berkshirehathaway.com/letters/1992.html), [Buffett, 1998](https://www.berkshirehathaway.com/letters/1998pdf.pdf), [Buffett, 2002](https://www.berkshirehathaway.com/letters/2002pdf.pdf), [Buffett, 2008](https://www.berkshirehathaway.com/letters/2008ltr.pdf), [Buffett, 2013](https://www.berkshirehathaway.com/letters/2013ltr.pdf), [Buffett, 2014](https://www.berkshirehathaway.com/letters/2014ltr.pdf), [Buffett, 2017](https://www.berkshirehathaway.com/letters/2017ltr.pdf), [Buffett, 2024](https://www.berkshirehathaway.com/letters/2024ltr.pdf), [Abel, 2025](https://www.berkshirehathaway.com/letters/2025ltr.pdf).
 
 ## Accounting Distortions to Audit
 - **Adjusted EBITDA that drops depreciation:** Buffett repeatedly criticized ignoring real wear-and-tear expenses; depreciation is cash already spent that must eventually be replaced.
@@ -13,7 +13,7 @@ Primary sources: [Buffett, 1989](https://www.berkshirehathaway.com/letters/1989.
 ## Recurring Mistake Patterns Documented in the Letters
 Reading the letters chronologically reveals candid self-audits rather than victory laps:
 - **Buying a cheap, structurally declining business:** Legacy Berkshire textiles (1985) and Dexter Shoe (paid with Berkshire stock; highlighted in 2014).
-- **Overpaying for mediocre industry economics:** USAir preferred stock (1989) and Energy Future Holdings debt (2014).
+- **Overpaying for mediocre industry economics:** USAir preferred stock (1989) and Energy Future Holdings debt ([2013 letter](https://www.berkshirehathaway.com/letters/2013ltr.pdf), published February 2014).
 - **Errors of omission ("thumb-sucking"):** Missing obvious compounders within the circle of competence—often costlier than errors of commission.
 - **Macro-timed capital allocation:** ConocoPhillips purchased near peak oil prices (2008).
 - **Overpaying for consumer brands facing channel shifts:** Kraft Heinz, which Abel (2025) candidly labeled "disappointing" and "well short of adequate."

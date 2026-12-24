@@ -15,7 +15,7 @@ Strict boundaries:
 
 Run this 7-step workflow for any company:
 1. Business Reality & Capital Profile: classify as Great (capital-light compounder), Good (attractive regulated/network capital absorber), or Gruesome (capital-hungry low-return trap).
-2. Owner Earnings & Look-Through Earnings: compute reported earnings + D&A + non-cash charges - maintenance capex - required incremental working capital; add after-tax undistributed earnings for minority stakes.
+2. Owner Earnings & Look-Through Earnings: compute reported earnings + D&A + other non-cash charges (excluding stock-based compensation, a real economic expense) - maintenance capex - required incremental working capital; add after-tax undistributed earnings for minority stakes.
 3. Economic Castle & Moat: diagnose pricing power, low-cost advantage, switching costs, network density, and 5-year moat trend (widening, stable, or narrowing).
 4. Float, Leverage & Liquidity Fortress: quantify insurance/operating float cost, debt maturities, off-balance-sheet obligations, and downturn survivability.
 5. Capital Allocation Audit: run the 5–10 year retained-dollar test (>= $1 market value per $1 retained), audit share buybacks vs. conservative intrinsic value, check undervalued equity issuance, and review dividend policy.

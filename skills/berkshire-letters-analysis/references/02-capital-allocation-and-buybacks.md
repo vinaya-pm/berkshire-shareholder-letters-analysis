@@ -19,7 +19,11 @@ A company earns the right to retain shareholder earnings only if:
 
 Test this across at least one full business cycle (5–10 years) to smooth short-term valuation swings. Use `scripts/berkshire_calc.py retained-dollar-test` to audit historical retention efficiency.
 
-**Adjustments for buybacks, issuance, dividends, and inflation:** Over 5-year rolling windows, raw market-cap change can mislead when share count changes or cash leaves the firm. Adjust the numerator to **market-cap delta + cumulative dividends - net equity issuance** (treating net buybacks consistently on either a total-return or per-share basis—if using total market cap, add back cash dividends and subtract net new equity raised; if using share price, compare per-share retained earnings plus reinvested buyback accretion). In high-inflation periods, also evaluate whether retained earnings merely kept pace with purchasing-power erosion rather than creating real economic value.
+**Adjustments for buybacks, issuance, dividends, and inflation:** Over 5-year rolling windows, raw market-cap change can mislead when new equity is issued or shares are repurchased. Keep the numerator and denominator matched—never mix them:
+- **Pure retained-earnings test (Buffett, 1984):** Use **(\(\Delta\) market cap - net equity issuance) / cumulative retained earnings**, where cumulative retained earnings = cumulative net income - cumulative dividends. Do **not** add dividends back to the numerator when dividing by retained earnings, because dividends have already been removed from the denominator (adding them back double-counts dividends).
+- **Total-shareholder-return variant:** If you prefer to include dividends, use **(\(\Delta\) market cap + cumulative dividends - net equity issuance) / cumulative net income**.
+
+In `scripts/berkshire_calc.py retained-dollar-test`, pass `--net-equity-issuance` as positive for net shares issued/dilution and negative for net buybacks. In high-inflation periods, also evaluate whether retained earnings merely kept pace with purchasing-power erosion rather than creating real economic value.
 
 ## Dividends and the Sell-Off Alternative (Buffett, 2012)
 In the 2012 letter, Buffett demonstrated why a shareholder who needs cash from a high-ROIC compounder is often better served by selling a small fraction of shares annually than by forcing a taxable corporate dividend—provided the company reinvests profitably or buys back stock below intrinsic value. Abel (2025) reaffirmed this identical policy, subject to annual Board review.
