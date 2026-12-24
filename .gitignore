@@ -1,0 +1,26 @@
+# Guard against accidentally committing copyrighted PDFs or scratch artifacts
+*.pdf
+*.PDF
+_berkshire_scratch/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key

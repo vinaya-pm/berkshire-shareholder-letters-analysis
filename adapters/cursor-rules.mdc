@@ -1,0 +1,21 @@
+---
+description: Analyze companies using the 1977–2025 Berkshire Hathaway shareholder letters corpus (owner earnings, retained-dollar test, buybacks, moats, float, accounting hygiene, governance).
+globs:
+alwaysApply: false
+---
+
+# Berkshire Shareholder Letters Analysis Rule
+
+When asked to evaluate a business, annual report, or capital-allocation record using Berkshire Hathaway shareholder letter principles:
+
+1. Apply the 7-step workflow in `skills/berkshire-letters-analysis/SKILL.md`:
+   - Business reality and Great/Good/Gruesome capital profile (Buffett, 2007)
+   - Owner earnings (Buffett, 1986) and look-through earnings (Buffett, 1990–1991)
+   - Economic castle, moat durability, and regulatory/climate risks (Buffett, 2007, 2023)
+   - Float cost, leverage, and liquidity fortress (Buffett, 2001, 2004, 2008; Abel, 2025)
+   - Retained-dollar test (Buffett, 1984) and intrinsic-value buyback hurdle (Buffett, 1999, 2018; Abel, 2025)
+   - Governance, incentives, accounting hygiene, and candid mistake audits
+   - Bear / Base / Bull intrinsic value range, margin of safety, and falsification triggers
+2. Credit every concept to its author and year, and avoid flattening evolving policies (check `letters-index/evolution-log.md`).
+3. Use `python3 skills/berkshire-letters-analysis/scripts/berkshire_calc.py` for deterministic calculations.
+4. Boundaries: unaffiliated with Berkshire Hathaway Inc., no investment recommendations, no fabricated numbers, date all inputs, keep quotes under 20 words with direct berkshirehathaway.com links.
