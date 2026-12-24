@@ -3,7 +3,7 @@
 Primary sources: [Buffett, 1982](https://www.berkshirehathaway.com/letters/1982.html), [Buffett, 1984](https://www.berkshirehathaway.com/letters/1984.html), [Buffett, 1999](https://www.berkshirehathaway.com/letters/final1999pdf.pdf), [Buffett, 2011](https://www.berkshirehathaway.com/letters/2011ltr.pdf), [Buffett, 2012](https://www.berkshirehathaway.com/letters/2012ltr.pdf), [Buffett, 2018](https://www.berkshirehathaway.com/letters/2018ltr.pdf), [Buffett, 2022](https://www.berkshirehathaway.com/letters/2022ltr.pdf), [Abel, 2025](https://www.berkshirehathaway.com/letters/2025ltr.pdf).
 
 ## Priority Order of Capital Deployment
-Both Buffett and Abel evaluate every incremental dollar across four competing uses, judged strictly by expected long-term increase in **per-share intrinsic value**:
+Both Buffett and Abel evaluate every incremental dollar across five competing uses, judged strictly by expected long-term increase in **per-share intrinsic value**:
 1. Strengthening and expanding existing operating businesses with high incremental returns.
 2. Acquiring whole businesses meeting strict economic, management, and price criteria.
 3. Purchasing marketable equity stakes when public prices offer wide margins of safety.
@@ -18,6 +18,8 @@ A company earns the right to retain shareholder earnings only if:
 \]
 
 Test this across at least one full business cycle (5–10 years) to smooth short-term valuation swings. Use `scripts/berkshire_calc.py retained-dollar-test` to audit historical retention efficiency.
+
+**Adjustments for buybacks, issuance, dividends, and inflation:** Over 5-year rolling windows, raw market-cap change can mislead when share count changes or cash leaves the firm. Adjust the numerator to **market-cap delta + cumulative dividends - net equity issuance** (treating net buybacks consistently on either a total-return or per-share basis—if using total market cap, add back cash dividends and subtract net new equity raised; if using share price, compare per-share retained earnings plus reinvested buyback accretion). In high-inflation periods, also evaluate whether retained earnings merely kept pace with purchasing-power erosion rather than creating real economic value.
 
 ## Dividends and the Sell-Off Alternative (Buffett, 2012)
 In the 2012 letter, Buffett demonstrated why a shareholder who needs cash from a high-ROIC compounder is often better served by selling a small fraction of shares annually than by forcing a taxable corporate dividend—provided the company reinvests profitably or buys back stock below intrinsic value. Abel (2025) reaffirmed this identical policy, subject to annual Board review.

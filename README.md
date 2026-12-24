@@ -1,5 +1,7 @@
 # Berkshire Shareholder Letters Analysis
 
+[![CI](https://github.com/vinaya-pm/berkshire-shareholder-letters-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/vinaya-pm/berkshire-shareholder-letters-analysis/actions/workflows/ci.yml)
+
 Portable, source-grounded AI agent skill, letter catalog, evolution tracker, Python calculator, and drop-in prompt adapters built from 50 Berkshire Hathaway Inc. primary shareholder communications spanning 1977–2025.
 
 - **Documents indexed:** 50 primary documents (48 annual letters by Warren E. Buffett for 1977–2024, 1 news-release message by Warren E. Buffett dated November 10, 2025, and 1 annual letter by Gregory E. Abel for 2025)
@@ -14,7 +16,14 @@ berkshire-shareholder-letters-analysis/
 ├── README.md
 ├── LICENSE                                  # MIT License (2026, Vinaya Sathyanarayana)
 ├── CHANGELOG.md
+├── CONTRIBUTING.md                          # Local checks, annual-update workflow, copyright hygiene
 ├── .gitignore                               # Guards against committing *.pdf or scratch files
+├── .github/
+│   └── workflows/
+│       └── ci.yml                           # Unit tests, catalog integrity, link & PDF checks
+├── examples/
+│   └── acme-widget-co/
+│       └── README.md                        # Fictional worked example with real calculator outputs
 ├── skills/
 │   └── berkshire-letters-analysis/
 │       ├── SKILL.md                         # Open agent-skill orchestrator (7-step workflow)
@@ -79,7 +88,7 @@ Zero external dependencies (Python standard library only). Verify locally with:
 python3 skills/berkshire-letters-analysis/scripts/berkshire_calc.py --self-test
 ```
 
-Subcommands: `owner-earnings`, `retained-dollar-test`, `float-cost`, `look-through-earnings`, `buyback-hurdle`, and `intrinsic-value-range`.
+Subcommands: `owner-earnings`, `retained-dollar-test`, `float-cost`, `look-through-earnings`, `buyback-hurdle`, and `intrinsic-value-range` (defaults to `--cashflow-basis equity` for post-interest owner earnings so debt is never double-counted; use `--cashflow-basis enterprise` for pre-interest unlevered cash flows). See [`examples/acme-widget-co/README.md`](examples/acme-widget-co/README.md) for a fictional worked walkthrough with sample JSON outputs.
 
 Example (computing owner earnings from reported earnings, depreciation, non-cash charges, maintenance capex, and incremental working capital):
 

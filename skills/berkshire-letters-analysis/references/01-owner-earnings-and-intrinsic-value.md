@@ -36,6 +36,11 @@ Intrinsic value is the discounted value of all cash that can be taken out of a b
 
 Because intrinsic value cannot be calculated to the decimal, always express valuation as a **range** (Bear / Base / Bull) rather than a single precise number, and demand a meaningful **margin of safety** between price and conservative intrinsic value.
 
+### Cash-Flow Basis Hygiene (`intrinsic-value-range`)
+Match the bridge from present value to equity value strictly to the cash-flow basis you discount:
+- **`--cashflow-basis equity` (default):** Buffett (1986) owner earnings start from reported net income, which is already after interest expense. Discounted present value therefore represents `equity_operating_value`; do **not** subtract `--total-debt` (the script rejects non-zero debt on this basis to prevent double-counting). You may add `--excess-cash` only for surplus non-operating cash/investments not already capitalized in owner earnings.
+- **`--cashflow-basis enterprise`:** Use this when discounting pre-interest, unlevered cash flows (FCFF or unlevered owner earnings). Discounted present value represents `enterprise_intrinsic_value`, and `equity_intrinsic_value = EV + excess_cash - total_debt`.
+
 ## Operating Earnings vs. GAAP Net Income (Buffett, 2017–2018; Abel, 2025)
 After 2017 accounting changes pulled unrealized equity price fluctuations into GAAP net income, Berkshire explicitly shifted shareholders toward **operating earnings** while warning against short-term mark-to-market noise. In 2018, Buffett formally retired per-share book value change as the opening scorecard; in 2025, Abel continued centering reporting on operating earnings ($44.5 billion vs. $47.4 billion in 2024).
 

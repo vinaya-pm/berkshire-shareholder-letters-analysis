@@ -1,6 +1,6 @@
 ---
 description: Analyze companies using the 1977–2025 Berkshire Hathaway shareholder letters corpus (owner earnings, retained-dollar test, buybacks, moats, float, accounting hygiene, governance).
-globs:
+globs: ["**/*.md", "**/*.py", "**/*.ipynb"]
 alwaysApply: false
 ---
 

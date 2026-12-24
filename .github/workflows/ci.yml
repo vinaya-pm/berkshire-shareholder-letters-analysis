@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run calculator unit tests
+        run: python3 skills/berkshire-letters-analysis/scripts/berkshire_calc.py --self-test
+
+      - name: Validate catalog, links, and copyright hygiene
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+
+          # 1. Zero PDF files in repository
+          pdfs = sorted(str(p) for p in root.rglob("*.pdf") if ".git" not in p.parts)
+          if pdfs:
+              print(f"ERROR: Found PDF files in repo: {pdfs}", file=sys.stderr)
+              sys.exit(1)
+
+          # 2. Strict JSON validation on catalog.json (reject NaN/Infinity)
+          catalog_path = root / "letters-index" / "catalog.json"
+          def reject_constant(val: str):
+              raise ValueError(f"Invalid JSON constant: {val}")
+          catalog = json.loads(catalog_path.read_text(encoding="utf-8"), parse_constant=reject_constant)
+          json.dumps(catalog, allow_nan=False)
+
+          docs = catalog.get("documents", [])
+          count = len(docs)
+          if count != catalog.get("total_documents"):
+              print(f"ERROR: len(documents)={count} != total_documents={catalog.get('total_documents')}", file=sys.stderr)
+              sys.exit(1)
+
+          readme_text = (root / "README.md").read_text(encoding="utf-8")
+          expected_marker = f"**Documents indexed:** {count} primary documents"
+          if expected_marker not in readme_text:
+              print(f"ERROR: README.md missing expected count marker: {expected_marker!r}", file=sys.stderr)
+              sys.exit(1)
+
+          # 3. Zero duplicate URLs in catalog.json
+          for field in ("source_url", "resolved_url"):
+              urls = [d.get(field) for d in docs]
+              if any(not u for u in urls):
+                  print(f"ERROR: Empty {field} entry found in catalog.json", file=sys.stderr)
+                  sys.exit(1)
+              if len(urls) != len(set(urls)):
+                  print(f"ERROR: Duplicate URLs found in catalog.json field {field}", file=sys.stderr)
+                  sys.exit(1)
+
+          # 4. Zero broken relative Markdown links
+          link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+          broken = []
+          for md_file in sorted(root.rglob("*.md")):
+              if ".git" in md_file.parts:
+                  continue
+              text = md_file.read_text(encoding="utf-8")
+              # Strip fenced code blocks before scanning links
+              text = re.sub(r"```.*?```", "", text, flags=re.S)
+              for match in link_re.finditer(text):
+                  target = match.group(1).strip()
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target_path = target.split("#", 1)[0]
+                  if not target_path:
+                      continue
+                  resolved = (md_file.parent / target_path).resolve()
+                  if not resolved.exists():
+                      broken.append((str(md_file), target))
+          if broken:
+              print(f"ERROR: Broken relative Markdown links: {broken}", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"OK: {count} documents verified, 0 duplicate URLs, 0 broken relative links, 0 PDFs.")
+          PY
